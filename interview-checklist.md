@@ -35,11 +35,11 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
+1. Module 1: We worked on the chat interface, the model part and the tracking part in this module. Exponential handling, error handling and no of retries were handled in this module. We made sure that the time of the input and output are recorded in order to make sure that the message obtained is within the time limit.
 2.
 3.
-4.
-5.
+4. Module 1: The maximum number of tries are 3 after which the error is flagged. The time is also recorded. When the model's API fails or limits me, the interface flags a message that the Model shall flag the issue to the user with certain message format.  
+5. Module 1: The input or the query sent by the user to the ai model via the api is sent to the model along with the system instructions. We have the api keys for gemini and langsmith that have already been stored in the .env for local usage.
 6.
-7.
-8.
+7. Module 1: 1 answer costs usage of input tokens (query) and output tokens (answers) from the gemini ai api. Langsmith tokens are used on every activity performed to log each and every action. 
+8. Module 1: We built an interface that sends the inputs or questions to the model using the gemini api, fetches its response and shows that to the user. It also handles logs, timing issues errors and failure. 
