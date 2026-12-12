@@ -11,7 +11,7 @@ When Gemini's response has no text content (empty or missing), should `call_gemi
 
 **Recommended:** A - The docstring specifies returning `""` if there is no text.
 
-[Answer]: 
+[Answer]: D - Mention "No response obtained."
 
 ---
 
@@ -26,7 +26,7 @@ Which exceptions from the Gemini API should cause a retry attempt (versus immedi
 
 **Recommended:** C - Retry all exceptions to maximize reliability. The tests use RuntimeError for 503 overload, suggesting we retry broadly.
 
-[Answer]:
+[Answer]: C - Retry all exceptions to maximize reliability. The tests use RuntimeError for 503 overload, suggesting we retry broadly.
 
 ---
 
@@ -41,7 +41,7 @@ When all 3 retry attempts fail, what should the GeminiAPIError message contain?
 
 **Recommended:** A - The spec says "a short message". Handler.py shows the user a generic message, not the exception detail.
 
-[Answer]:
+[Answer]: A - The spec says "a short message". Handler.py shows the user a generic message, not the exception detail.
 
 ---
 
@@ -56,7 +56,7 @@ Should the `duration` field include the time spent waiting between retry attempt
 
 **Recommended:** A - The user wants to know total time the function took, including retries and waits. This matches real-world "how long did my request take" measurement.
 
-[Answer]:
+[Answer]: A - The user wants to know total time the function took, including retries and waits. This matches real-world "how long did my request take" measurement.
 
 ---
 
@@ -73,7 +73,7 @@ The response's usage_metadata has `prompt_token_count`, `candidates_token_count`
 
 **Recommended:** A - The test file and handler.py confirm these field names.
 
-[Answer]:
+[Answer]: A
 
 ---
 
@@ -88,7 +88,7 @@ Should `call_gemini()` check if GEMINI_API_KEY exists before calling the API, or
 
 **Recommended:** A - Simpler, and check.py validates the key exists. If the key is wrong or missing, Gemini will reject it, and we'll retry then fail appropriately.
 
-[Answer]:
+[Answer]: D - Check once, raise GeminiAPIError and then log
 
 ---
 
