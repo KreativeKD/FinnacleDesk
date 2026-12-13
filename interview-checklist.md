@@ -36,11 +36,25 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
 1. Module 1: We worked on the chat interface, the model part and the tracking part in this module. Exponential handling, error handling and no of retries were handled in this module. We made sure that the time of the input and output are recorded in order to make sure that the message obtained is within the time limit.
+Module 3a: We implemented a small MCP system within our project. The client/host prompts to the server, the server decided which tool is to be used (gemini call 1). The database is queried accordingly. Once the query results are obtained, (gemini call 2) Gemini curates it to a response in better written language (English).
+
+
 2. Module 2: Using the citations, the work of AI can be cross-checked. The AI cites, from where it has fetched the answer, and we can confirm the same.
-3.
-4. Module 1: The maximum number of tries are 3 after which the error is flagged. The time is also recorded. When the model's API fails or limits me, the interface flags a message that the Model shall flag the issue to the user with certain message format.  
+
+3. Module 3a: The agent is not allowed to access the data base itself. The agent does not have any details of the employee himself. The details are accessed using queries, where the agent is not involved, this is enforced using the guardrails. 
+
+
+4. Module 1: The maximum number of tries are 3 after which the error is flagged. The time is also recorded. When the model's API fails or limits me, the interface flags a message that the Model shall flag the issue to the user with certain message format. 
+
 5. Module 1: The input or the query sent by the user to the ai model via the api is sent to the model along with the system instructions. We have the api keys for gemini and langsmith that have already been stored in the .env for local usage.
+Module 3a: The prompt sent by the user and the rules or handbook that needs to be followed goes to the model. The model does not have access to the database. 
+
 6. Module 2: We worked with the building a kind of RAG system. Using the the corpus, the text was divided into chunks which was further converted into embeddings and vectors. The division of chunks was done on the basis of rules and the bold markers. Chunks were converted to embeddings using the embedding model. The Cosine algorithm was used to find the top k nearest answers.
+
+
 7. Module 1: 1 answer costs usage of input tokens (query) and output tokens (answers) from the gemini ai api. Langsmith tokens are used on every activity performed to log each and every action. 
+
 8. Module 1: We built an interface that sends the inputs or questions to the model using the gemini api, fetches its response and shows that to the user. It also handles logs, timing issues errors and failure. 
-Module 2: We built a closed system that answers questions based on the rules mentioned in the corpus document fed to the model. The document was divided into chunks and then into embeddings. Based on the distance of an embedding from the chunk embedding, the solution is decided and mentioned. 
+Module 2: We built a closed system that answers questions based on the rules mentioned in the corpus document fed to the model. The document was divided into chunks and then into embeddings. Based on the distance of an embedding from the chunk embedding, the solution is decided and mentioned.
+Module 3a: An MCP tool was built that helps fetch the user's claims from the database based on the question asked by the user.
+
