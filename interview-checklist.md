@@ -35,15 +35,15 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1. Module 1: We worked on the chat interface, the model part and the tracking part in this module. Exponential handling, error handling and no of retries were handled in this module. We made sure that the time of the input and output are recorded in order to make sure that the message obtained is within the time limit.
+1. Module 1: We worked with the chat interface, the model part and the tracking part in this module. Exponential handling, error handling and no of retries(3) were handled in this module. We made sure that the time of the input and output are recorded in order to make sure that the message obtained is within the time limit.
 Module 3a: We implemented a small MCP system within our project. The client/host prompts to the server, the server decided which tool is to be used (gemini call 1). The database is queried accordingly. Once the query results are obtained, (gemini call 2) Gemini curates it to a response in better written language (English).
 Module 3b: A 3-node LangGraph (StateGraph) set up was added to the architecture. The agent is a LangGraph StateGraph with three components: a model node (calls Gemini), a tool node (calls MCP tools), and a routing edge after the model that decides whether to loop back through tools or end. The imput prompt is sent to Gemini, the tool is decided, database is queried and the query result is curated and provided to us.
 
-2. Module 2: Using the citations, the work of AI can be cross-checked. The AI cites, from where it has fetched the answer, and we can confirm the same.
+2. Module 2: Using the citations (that the model provides when along with the answer of our question), the work of AI can be cross-checked. The AI cites, from where it has fetched the answer, and we can confirm the same.
 
 3. Module 3a: The agent is not allowed to access the data base itself. The agent does not have any details of the employee himself. The details are accessed using queries, where the agent is not involved, this is enforced using the guardrails. 
 Module 3b: The agent is not allowed to share other employees' details with the current user to ensure privacy and security. The agent is allowed only 4 Gemini calls to answer to the request beyond which the response is terminated to make sure it does not roop forever. The tools must know the asker id as it is essential to fetch the data.
-
+Module 4: The agent is not allowed to decide every thing on its own, in case the rules fail, it has to refuse the claim and in case the amount is too high, it can not decide on its own, it has to pass the decision to the manager. This is enforced using the rules in the claim_rules.py. The agent has to compulsorily follow the specified rules and not look into the prompts or illegal instructions provided bu the user in order to avoid prompt injection. 
 
 4. Module 1: The maximum number of tries are 3 after which the error is flagged. The time is also recorded. When the model's API fails or limits me, the interface flags a message that the Model shall flag the issue to the user with certain message format. 
 
@@ -52,12 +52,17 @@ Module 3a: The prompt sent by the user and the rules or handbook that needs to b
 
 6. Module 2: We worked with the building a kind of RAG system. Using the the corpus, the text was divided into chunks which was further converted into embeddings and vectors. The division of chunks was done on the basis of rules and the bold markers. Chunks were converted to embeddings using the embedding model. The Cosine algorithm was used to find the top k nearest answers.
 Module 3b: The data structures Graphs and nodes are used here (LangGraph). The agent is a LangGraph StateGraph with three components: a model node (calls Gemini), a tool node (calls MCP tools), and a routing edge after the model that decides whether to loop back through tools or end.
+Module 4: Uses a decision tree in order to decide the final output that is to be sent to the end user and to decide the further actions.
 
 
 7. Module 1: 1 answer costs usage of input tokens (query) and output tokens (answers) from the gemini ai api. Langsmith tokens are used on every activity performed to log each and every action. 
+Module 2: The answer costs some 700-900 tokens and it takes around 120ms for answering.
+Module 3: The answer costs some 800-900 tokens and it takes around 150ms to answer.
+Module 4: One answer costs some tokens and takes less than 200ms for an overall lookup. 
 
 8. Module 1: We built an interface that sends the inputs or questions to the model using the gemini api, fetches its response and shows that to the user. It also handles logs, timing issues errors and failure. 
 Module 2: We built a closed system that answers questions based on the rules mentioned in the corpus document fed to the model. The document was divided into chunks and then into embeddings. Based on the distance of an embedding from the chunk embedding, the solution is decided and mentioned.
 Module 3a: An MCP tool was built that helps fetch the user's claims from the database based on the question asked by the user.
 Module 3b: A Setup was built that uses LangGraph and the 3 nodes to perform the various steps in order by the tools and the models. Gemini identifies which tool must be used for querying the database. The response obtained is again sent to Gemini in order to curate it into a perfect response for the user. 
+Module 4: We added a function that defines the rules using the rules sheet. This functionality prevents the user from getting illegal claims from the company. In this module, I rejected Kiro's suggestion of checking all of the rules even after one of them is rejected. 
 
